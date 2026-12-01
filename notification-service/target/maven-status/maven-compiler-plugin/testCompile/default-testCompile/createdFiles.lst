@@ -1,3 +1,8 @@
 com\clinic\notification\service\MailSenderServiceTest.class
 com\clinic\notification\NotificationIsolationTest.class
+com\clinic\notification\grpc\GrpcServerLifecycleTest.class
 com\clinic\notification\service\NotificationProcessingServiceTest.class
+com\clinic\notification\service\NotificationQueryServiceTest.class
+com\clinic\notification\web\NotificationLookupControllerTest.class
+com\clinic\notification\grpc\GrpcServerLifecycleTest$StubConfig.class
+com\clinic\notification\grpc\NotificationGrpcServiceTest.class

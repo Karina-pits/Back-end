@@ -58,7 +58,10 @@ spring:
             client-id: ${KEYCLOAK_CLIENT_ID:clinic-app}
             client-secret: ${KEYCLOAK_CLIENT_SECRET:clinic-app-secret}
             authorization-grant-type: authorization_code
-            scope: openid, profile, email
+            scope:
+              - openid
+              - profile
+              - email
             redirect-uri: "{baseUrl}/login/oauth2/code/{registrationId}"
         provider:
           keycloak:
@@ -73,3 +76,14 @@ logging:
   level:
     org.springframework.security: INFO
     com.clinic: DEBUG
+
+integration:
+  notification:
+    client: ${NOTIFICATION_CLIENT:http}   # http або grpc
+    rest:
+      base-url: ${NOTIFICATION_REST_URL:http://localhost:8082}
+      connect-timeout: 2s
+      read-timeout: 3s
+    grpc:
+      target: ${NOTIFICATION_GRPC_TARGET:localhost:9090}
+      deadline: 2s

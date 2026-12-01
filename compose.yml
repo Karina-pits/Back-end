@@ -97,8 +97,10 @@ services:
       DB_NAME: notification_db
       DB_USER: notification
       DB_PASSWORD: notification
+      NOTIFICATION_GRPC_ENABLED: "true"
     ports:
       - "8082:8082"
+      - "9090:9090"
 
 volumes:
   rabbitmq-data:

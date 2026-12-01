@@ -38,3 +38,6 @@ spring:
 notification:
   # Імітація відправки листа (SMTP), мс
   simulated-delay-ms: 300
+  grpc:
+    enabled: ${NOTIFICATION_GRPC_ENABLED:false}   # за замовчуванням вимкнено
+    port: ${NOTIFICATION_GRPC_PORT:9090}

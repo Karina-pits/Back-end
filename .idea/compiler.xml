@@ -8,6 +8,7 @@
         <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
         <outputRelativeToContentRoot value="true" />
         <module name="common" />
+        <module name="contracts" />
         <module name="notification-service" />
       </profile>
       <profile name="Annotation profile for clinic-parent" enabled="true">
@@ -27,6 +28,7 @@
     <option name="ADDITIONAL_OPTIONS_OVERRIDE">
       <module name="clinic-service" options="-parameters" />
       <module name="common" options="-parameters" />
+      <module name="contracts" options="-parameters" />
       <module name="notification-service" options="-parameters" />
     </option>
   </component>

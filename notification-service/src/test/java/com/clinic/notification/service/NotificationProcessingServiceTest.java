@@ -3,8 +3,6 @@ package com.clinic.notification.service;
 import com.clinic.common.dto.AppointmentEvent;
 import com.clinic.common.dto.AppointmentEventType;
 import com.clinic.common.dto.EmailRequest;
-import com.clinic.notification.MailSenderService;
-import com.clinic.notification.NotificationProcessingService;
 import com.clinic.notification.entity.AppointmentNotification;
 import com.clinic.notification.repository.AppointmentNotificationRepository;
 import org.junit.jupiter.api.Test;
