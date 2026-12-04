@@ -1,0 +1,127 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: clinic-service
+
+  batch:
+    jdbc:
+      initialize-schema: never
+    job:
+      enabled: false
+
+  quartz:
+    job-store-type: jdbc
+    jdbc:
+      initialize-schema: never
+    overwrite-existing-jobs: true
+    properties:
+      org.quartz.scheduler.instanceName: clinic-scheduler
+      org.quartz.jobStore.driverDelegateClass: org.quartz.impl.jdbcjobstore.PostgreSQLDelegate
+      org.quartz.threadPool.threadCount: 3
+
+  rabbitmq:
+    host: ${RABBITMQ_HOST:localhost}
+    port: ${RABBITMQ_PORT:5672}
+    username: ${RABBITMQ_USER:clinic}
+    password: ${RABBITMQ_PASSWORD:clinic}
+    template:
+      retry:
+        enabled: true
+        max-attempts: 3
+        initial-interval: 500ms
+
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:clinic_db}
+    username: ${DB_USER:clinic}
+    password: ${DB_PASSWORD:clinic}
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      # Schema is fully owned by Liquibase (AC2) - Hibernate must never create/alter it.
+      ddl-auto: validate
+    properties:
+      hibernate:
+        format_sql: true
+    show-sql: false
+    open-in-view: false
+
+  liquibase:
+    enabled: true
+    change-log: classpath:db/changelog/db.changelog-master.xml
+
+  thymeleaf:
+    cache: false
+
+  security:
+    oauth2:
+      # --- Used by the UI (oauth2Login / Authorization Code flow) ---
+      client:
+        registration:
+          keycloak:
+            client-id: ${KEYCLOAK_CLIENT_ID:clinic-app}
+            client-secret: ${KEYCLOAK_CLIENT_SECRET:clinic-app-secret}
+            authorization-grant-type: authorization_code
+            scope:
+              - openid
+              - profile
+              - email
+            redirect-uri: "{baseUrl}/login/oauth2/code/{registrationId}"
+        provider:
+          keycloak:
+            issuer-uri: ${KEYCLOAK_ISSUER_URI:http://localhost:8081/realms/clinic}
+
+      # --- Used by the API (oauth2ResourceServer / Bearer JWT) ---
+      resourceserver:
+        jwt:
+          issuer-uri: ${KEYCLOAK_ISSUER_URI:http://localhost:8081/realms/clinic}
+
+logging:
+  level:
+    org.springframework.security: INFO
+    com.clinic: DEBUG
+    net.javacrumbs.shedlock: DEBUG
+
+integration:
+  notification:
+    client: ${NOTIFICATION_CLIENT:http}   # http або grpc
+    rest:
+      base-url: ${NOTIFICATION_REST_URL:http://localhost:8082}
+      connect-timeout: 2s
+      read-timeout: 3s
+    grpc:
+      target: ${NOTIFICATION_GRPC_TARGET:localhost:9090}
+      deadline: 2s
+
+resilience4j:
+  retry:
+    instances:
+      notification:
+        max-attempts: 3
+        wait-duration: 500ms
+        retry-exceptions:
+          - com.clinic.integration.exception.NotificationUnavailableException
+  circuitbreaker:
+    instances:
+      notification:
+        sliding-window-type: COUNT_BASED
+        sliding-window-size: 10
+        minimum-number-of-calls: 5
+        failure-rate-threshold: 50
+        wait-duration-in-open-state: 15s
+        permitted-number-of-calls-in-half-open-state: 3
+        automatic-transition-from-open-to-half-open-enabled: true
+        record-exceptions:
+          - com.clinic.integration.exception.NotificationUnavailableException
+        ignore-exceptions:
+          - com.clinic.integration.exception.NotificationNotFoundException
+
+clinic:
+  idempotency:
+    retention: PT24H
+    cleanup-interval: PT10S
+  import:
+    chunk-size: 50
+    upload-dir: ./uploads
