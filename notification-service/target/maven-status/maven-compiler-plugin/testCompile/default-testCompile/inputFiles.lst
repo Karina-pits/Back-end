@@ -1,0 +1,7 @@
+D:\3kurs\Back-end\lab\notification-service\src\test\java\com\clinic\notification\grpc\GrpcServerLifecycleTest.java
+D:\3kurs\Back-end\lab\notification-service\src\test\java\com\clinic\notification\grpc\NotificationGrpcServiceTest.java
+D:\3kurs\Back-end\lab\notification-service\src\test\java\com\clinic\notification\NotificationIsolationTest.java
+D:\3kurs\Back-end\lab\notification-service\src\test\java\com\clinic\notification\service\MailSenderServiceTest.java
+D:\3kurs\Back-end\lab\notification-service\src\test\java\com\clinic\notification\service\NotificationProcessingServiceTest.java
+D:\3kurs\Back-end\lab\notification-service\src\test\java\com\clinic\notification\service\NotificationQueryServiceTest.java
+D:\3kurs\Back-end\lab\notification-service\src\test\java\com\clinic\notification\web\NotificationLookupControllerTest.java

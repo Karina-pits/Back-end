@@ -2,6 +2,18 @@
 <project version="4">
   <component name="CompilerConfiguration">
     <annotationProcessing>
+<<<<<<< HEAD
+=======
+      <profile default="true" name="Default" enabled="true" />
+      <profile name="Maven default annotation processors profile" enabled="true">
+        <sourceOutputDir name="target/generated-sources/annotations" />
+        <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
+        <outputRelativeToContentRoot value="true" />
+        <module name="common" />
+        <module name="contracts" />
+        <module name="notification-service" />
+      </profile>
+>>>>>>> d691b4d755bd2595ac42562dc5d790cd5b5cb0cf
       <profile name="Annotation profile for clinic-parent" enabled="true">
         <sourceOutputDir name="target/generated-sources/annotations" />
         <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
@@ -13,6 +25,7 @@
         </processorPath>
         <module name="clinic-service" />
       </profile>
+<<<<<<< HEAD
       <profile name="Maven default annotation processors profile" enabled="true">
         <sourceOutputDir name="target/generated-sources/annotations" />
         <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
@@ -21,6 +34,8 @@
         <module name="contracts" />
         <module name="notification-service" />
       </profile>
+=======
+>>>>>>> d691b4d755bd2595ac42562dc5d790cd5b5cb0cf
     </annotationProcessing>
   </component>
   <component name="JavacSettings">

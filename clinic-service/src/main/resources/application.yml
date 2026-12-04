@@ -5,12 +5,15 @@ spring:
   application:
     name: clinic-service
 
+<<<<<<< HEAD
   batch:
     jdbc:
       initialize-schema: never
     job:
       enabled: false
 
+=======
+>>>>>>> d691b4d755bd2595ac42562dc5d790cd5b5cb0cf
   quartz:
     job-store-type: jdbc
     jdbc:
@@ -122,6 +125,10 @@ clinic:
   idempotency:
     retention: PT24H
     cleanup-interval: PT10S
+<<<<<<< HEAD
   import:
     chunk-size: 50
     upload-dir: ./uploads
+=======
+
+>>>>>>> d691b4d755bd2595ac42562dc5d790cd5b5cb0cf

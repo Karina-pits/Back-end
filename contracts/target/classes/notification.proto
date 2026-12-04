@@ -1,0 +1,42 @@
+syntax = "proto3";
+
+package clinic.notification.v1;
+
+option java_multiple_files = true;
+option java_package = "com.clinic.contracts.notification";
+option java_outer_classname = "NotificationProto";
+
+// Дані, якими володіє notification-service. Сервіс clinic-service лише запитує їх.
+service NotificationQuery {
+  // Останнє сповіщення по запису на прийом. Якщо сповіщень немає, статус NOT_FOUND.
+  rpc GetLatestNotification (AppointmentRequest) returns (NotificationReply);
+  // Уся історія сповіщень по запису на прийом (порожній список, якщо їх немає).
+  rpc ListNotifications (AppointmentRequest) returns (NotificationListReply);
+  // Зведена статистика сповіщень.
+  rpc GetNotificationStats (StatsRequest) returns (StatsReply);
+}
+
+message AppointmentRequest {
+  int64 appointment_id = 1;
+}
+
+message StatsRequest {}
+
+message NotificationReply {
+  int64 id = 1;
+  string event_type = 2;
+  int64 appointment_id = 3;
+  string subject = 4;
+  string status = 5;
+  string processed_at = 6;   // ISO-8601, наприклад 2026-11-19T10:15:30
+}
+
+message NotificationListReply {
+  repeated NotificationReply notifications = 1;
+}
+
+message StatsReply {
+  int64 total = 1;
+  int64 sent = 2;
+  int64 skipped = 3;
+}

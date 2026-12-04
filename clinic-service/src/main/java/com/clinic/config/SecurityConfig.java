@@ -28,7 +28,10 @@ public class SecurityConfig {
                 .sessionManagement(sm -> sm.sessionCreationPolicy(SessionCreationPolicy.STATELESS))            //не створює і не зберігає жодного стану
                 .authorizeHttpRequests(auth -> auth
 
+<<<<<<< HEAD
                         .requestMatchers("/api/admin/**").hasRole("ADMIN")
+=======
+>>>>>>> d691b4d755bd2595ac42562dc5d790cd5b5cb0cf
                         .requestMatchers(HttpMethod.POST, "/api/departments/**").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.PUT, "/api/departments/**").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.DELETE, "/api/departments/**").hasRole("ADMIN")

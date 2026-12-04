@@ -11,4 +11,8 @@
     <include file="db/changelog/changes/004-appointment-reminder.xml" relativeToChangelogFile="false"/>
     <include file="db/changelog/changes/005-idempotency-and-shedlock.xml" relativeToChangelogFile="false"/>
 
+<<<<<<< HEAD
     <include file="db/changelog/changes/006-auditing-envers-batch.xml" relativeToChangelogFile="false"/>\n</databaseChangeLog>
+=======
+</databaseChangeLog>
+>>>>>>> d691b4d755bd2595ac42562dc5d790cd5b5cb0cf
