@@ -76,6 +76,7 @@ logging:
   level:
     org.springframework.security: INFO
     com.clinic: DEBUG
+    net.javacrumbs.shedlock: DEBUG
 
 integration:
   notification:
@@ -87,3 +88,32 @@ integration:
     grpc:
       target: ${NOTIFICATION_GRPC_TARGET:localhost:9090}
       deadline: 2s
+
+resilience4j:
+  retry:
+    instances:
+      notification:
+        max-attempts: 3
+        wait-duration: 500ms
+        retry-exceptions:
+          - com.clinic.integration.exception.NotificationUnavailableException
+  circuitbreaker:
+    instances:
+      notification:
+        sliding-window-type: COUNT_BASED
+        sliding-window-size: 10
+        minimum-number-of-calls: 5
+        failure-rate-threshold: 50
+        wait-duration-in-open-state: 15s
+        permitted-number-of-calls-in-half-open-state: 3
+        automatic-transition-from-open-to-half-open-enabled: true
+        record-exceptions:
+          - com.clinic.integration.exception.NotificationUnavailableException
+        ignore-exceptions:
+          - com.clinic.integration.exception.NotificationNotFoundException
+
+clinic:
+  idempotency:
+    retention: PT24H
+    cleanup-interval: PT10S
+

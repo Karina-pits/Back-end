@@ -17,6 +17,7 @@ import java.util.Map;
  * HIGHEST_PRECEDENCE: цей обробник опитується першим, тож його не "перехоплює"
  * можливий загальний обробник Exception у GlobalExceptionHandler.
  */
+
 @RestControllerAdvice
 @Order(Ordered.HIGHEST_PRECEDENCE)
 public class IntegrationExceptionHandler {
@@ -37,5 +38,11 @@ public class IntegrationExceptionHandler {
                         "status", 503,
                         "error", "Service Unavailable",
                         "message", "Сервіс сповіщень тимчасово недоступний. Спробуйте, будь ласка, пізніше"));
+    }
+    @ExceptionHandler(NotificationCircuitOpenException.class)
+    public ResponseEntity<Map<String, Object>> handleCircuitOpen(NotificationCircuitOpenException ex) {
+        return ResponseEntity.status(HttpStatus.SERVICE_UNAVAILABLE)
+                .header(HttpHeaders.RETRY_AFTER, "10")
+                .body(Map.of("status", 503, "error", "Service Unavailable", "message", ex.getMessage()));
     }
 }
